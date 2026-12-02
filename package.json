@@ -1,0 +1,23 @@
+{
+  "name": "korabo-task-platform-main-(modul-4)",
+  "version": "1.0.0",
+  "description": "**Korabo** adalah platform manajemen tugas kelompok mahasiswa berbasis web yang menggunakan pendekatan **Linear-Modern Kanban**. Sistem ini dirancang untuk meningkatkan transparansi, kedisiplinan, dan akuntabilitas dalam pengerjaan proyek kolaboratif di lingkungan akademik.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dhiooo/korabo-whitebox-testing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Dhiooo/korabo-whitebox-testing/issues"
+  },
+  "homepage": "https://github.com/Dhiooo/korabo-whitebox-testing#readme",
+  "devDependencies": {
+    "cypress": "^16.4.0"
+  }
+}
