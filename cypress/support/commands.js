@@ -1,25 +1,24 @@
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+// =========================================================================
+// Custom Commands Global — Korabo Automated Testing Suite
+// =========================================================================
+
+Cypress.Commands.add('clickReady', (selector) => {
+  cy.get(selector, { timeout: 10000 })
+    .should('be.visible')
+    .should(($el) => {
+      expect($el[0].onclick).to.be.a('function');
+    })
+    .click();
+});
+
+Cypress.Commands.add('loginKorabo', (nim = '20230001', password = 'dhio') => {
+  cy.clearAllLocalStorage();
+  cy.clearAllSessionStorage();
+  cy.intercept('GET', '**/groups').as('getGroups');
+  cy.visit('http://localhost/korabo-task-platform-main%20(MODUL%204)/frontend/');
+  cy.get('#login-nim', { timeout: 10000 }).should('be.visible').clear().type(nim);
+  cy.get('#login-pass').should('be.visible').clear().type(password);
+  cy.get('#login-form button[type="submit"]').click();
+  cy.wait('@getGroups', { timeout: 15000 });
+  cy.contains('Workspace Kamu', { timeout: 10000 }).should('be.visible');
+});
